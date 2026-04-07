@@ -59,7 +59,8 @@
                         </div>
                         <div class="flex-1">
                             <div class="flex justify-between">
-                                <p class="text-sm font-bold text-slate-800">{{ $activity['name'] }}</p>
+                                {{-- Fixed Line --}}
+<p class="text-sm font-bold text-slate-800">{{ $activity['name'] ?? 'System Activity' }}</p>
                                 <span class="text-[10px] text-gray-400 font-bold uppercase">{{ \Carbon\Carbon::parse($activity['date'])->diffForHumans() }}</span>
                             </div>
                             <p class="text-xs text-gray-500">{{ $activity['type'] }} • {{ $activity['detail'] }}</p>

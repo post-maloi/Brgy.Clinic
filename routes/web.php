@@ -4,12 +4,16 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\MedicineController;
 use App\Http\Controllers\BMICalculatorController;
+use App\Http\Controllers\ClinicScheduleController;
+use App\Http\Controllers\AppointmentController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Patient;
 use App\Models\Medicine;
-use App\Models\BmiRecord; // Added this since you are tracking BMI now
+use App\Models\BmiRecord;
 
+Route::get('/calendar', [ClinicScheduleController::class, 'index'])->name('calendar.index');
+Route::post('/clinic-schedules', [ClinicScheduleController::class, 'store'])->name('clinic-schedules.store');
 // Guest Routes
 Route::get('/', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
@@ -21,11 +25,10 @@ Route::middleware('auth')->group(function () {
     
     Route::get('/dashboard', [PatientController::class, 'dashboard'])->name('dashboard');
 
-    // UPDATED: Removed Appointment logic from API stats
     Route::get('/api/stats', function () {
         return response()->json([
             'totalPatients' => Patient::count(),
-            'totalBmi' => BmiRecord::count(), // Replaced appointments with BMI count
+            'totalBmi' => BmiRecord::count(),
             'medicineStock' => Medicine::sum('stock'),
             'lowStockCount' => Medicine::where('stock', '<', 10)->count(),
         ]);
@@ -41,11 +44,26 @@ Route::middleware('auth')->group(function () {
 
     // Patient Management
     Route::resource('patients', PatientController::class);
-    // Removed patients.history as it relied on appointment records
 
     // Health Services
     Route::get('/services', [PatientController::class, 'indexServices'])->name('services.index');
     Route::get('/services/{serviceName}', [PatientController::class, 'showServiceDetails'])->name('services.show');
+    
+    // --- APPOINTMENT & CALENDAR ROUTES ---
+    Route::get('/appointments', [PatientController::class, 'appointments'])->name('appointments.index');
+    Route::get('/calendar', [PatientController::class, 'calendar'])->name('calendar');
+    Route::post('/appointments/store', [PatientController::class, 'storeAppointment'])->name('appointments.store');
+
+    // Appointment Actions (Status Updates & Editing)
+    Route::prefix('appointments')->name('appointments.')->group(function() {
+        Route::patch('/{id}/complete', [AppointmentController::class, 'complete'])->name('complete');
+        Route::patch('/{id}/cancel', [AppointmentController::class, 'cancel'])->name('cancel');
+        Route::get('/{id}/edit', [AppointmentController::class, 'edit'])->name('edit'); // <-- THIS FIXES THE ERROR
+        Route::put('/{id}', [AppointmentController::class, 'update'])->name('update');
+    });
+
+    // Clinic Schedules (For Event management)
+    Route::resource('clinic-schedules', ClinicScheduleController::class);
     
     // Logout
     Route::post('/logout', function () {
@@ -54,7 +72,4 @@ Route::middleware('auth')->group(function () {
         request()->session()->regenerateToken();
         return redirect('/');
     })->name('logout');
-    // Add these back to routes/web.php
-Route::get('/calendar', [PatientController::class, 'calendar'])->name('calendar');
-Route::post('/appointments', [PatientController::class, 'storeAppointment'])->name('appointments.store');
 });

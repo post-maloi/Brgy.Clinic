@@ -36,13 +36,19 @@
         <span class="w-5 text-center"><i class="fa-solid fa-users"></i></span>
         <span class="whitespace-nowrap">Patients</span>
     </a>
+   
 
+    <a href="{{ route('appointments.index') }}" 
+   class="flex items-center gap-3 px-4 py-3 rounded-xl transition {{ request()->routeIs('appointments.index') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-500 hover:bg-slate-50' }}">
+    <i class="fa-solid fa-list-check text-lg"></i>
+    <span class="text-sm">Appointments</span>
+</a>
 
-    <a href="{{ route('calendar') }}" 
-       class="flex items-center gap-3 px-4 py-3 {{ request()->is('calendar*') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-500 hover:bg-gray-50' }} rounded-xl transition">
-        <span class="w-5 text-center"><i class="fa-solid fa-calendar-days"></i></span>
-        <span class="whitespace-nowrap">Calendar</span>
-    </a>
+<a href="{{ route('calendar') }}" 
+   class="flex items-center gap-3 px-4 py-3 rounded-xl transition {{ request()->routeIs('calendar') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-500 hover:bg-slate-50' }}">
+    <i class="fa-solid fa-calendar-days text-lg"></i>
+    <span class="text-sm">Calendar</span>
+</a>
 
     <a href="{{ route('services.index') }}" 
        class="flex items-center gap-3 px-4 py-3 {{ request()->is('services*') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-500 hover:bg-gray-50' }} rounded-xl transition">

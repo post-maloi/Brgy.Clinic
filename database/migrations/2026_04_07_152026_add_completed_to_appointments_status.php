@@ -9,20 +9,22 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-public function up(): void
+  public function up(): void
 {
     Schema::table('appointments', function (Blueprint $table) {
-        // This makes the column optional at the database level
-        $table->foreignId('patient_id')->nullable()->change();
+        // Redefining the enum to include 'completed'
+        $table->enum('status', ['pending', 'confirmed', 'cancelled', 'completed'])
+              ->default('pending')
+              ->change();
     });
 }
 
 public function down(): void
 {
     Schema::table('appointments', function (Blueprint $table) {
-        $table->foreignId('patient_id')->nullable(false)->change();
+        $table->enum('status', ['pending', 'confirmed', 'cancelled'])
+              ->default('pending')
+              ->change();
     });
 }
-
-
 };

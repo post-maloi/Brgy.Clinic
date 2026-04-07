@@ -9,13 +9,14 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+   public function up(): void
 {
     Schema::create('appointments', function (Blueprint $table) {
         $table->id();
+        // This must match the 'patients' table type (String)
+        $table->string('patient_id'); 
         
-        // Updated to link specifically to the 'patient_id' column
-        $table->unsignedBigInteger('patient_id');
+        // Define the relationship bridge
         $table->foreign('patient_id')
               ->references('patient_id')
               ->on('patients')

@@ -6,14 +6,11 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-  public function up(): void
+    public function up(): void
 {
     Schema::create('patients', function (Blueprint $table) {
-        // Replace $table->id() with this:
-        $table->bigIncrements('patient_id'); 
+        // Set your custom ID as the Primary Key
+        $table->string('patient_id')->primary(); 
         
         $table->string('first_name');
         $table->string('middle_name')->nullable();
@@ -25,4 +22,8 @@ return new class extends Migration
         $table->timestamps();
     });
 }
+    public function down(): void
+    {
+        Schema::dropIfExists('appointments');
+    }
 };

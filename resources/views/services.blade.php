@@ -31,42 +31,43 @@
         </button>
     </div>
 
-    {{-- All Services Tab --}}
-    <div x-show="activeTab === 'all'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform scale-95" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        @foreach($services as $service)
-            <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-md transition-shadow">
-                <div>
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="{{ $service['color'] }} w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg">
-                            <i class="fa-solid {{ $service['icon'] }} text-2xl"></i>
-                        </div>
-                        <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                            {{ $service['total'] }} patients
-                        </span>
+   {{-- All Services Tab --}}
+<div x-show="activeTab === 'all'" 
+     class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch"> {{-- Added items-stretch --}}
+    @foreach($services as $service)
+        <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-100 flex flex-col h-full hover:shadow-md transition-shadow"> {{-- Changed rounded to 2rem and added h-full --}}
+            <div class="flex-grow"> {{-- This div wraps content and pushes the button to the bottom --}}
+                <div class="flex justify-between items-start mb-6">
+                    <div class="{{ $service['color'] }} w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg flex-shrink-0">
+                        <i class="fa-solid {{ $service['icon'] }} text-2xl"></i>
                     </div>
-
-                    <h3 class="text-2xl font-bold text-slate-800 mb-2">{{ $service['name'] }}</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">{{ $service['desc'] }}</p>
-
-                    <div class="border-t border-slate-50 pt-4 space-y-3">
-                        <div class="flex justify-between items-center text-sm">
-                            <span class="text-slate-400 font-medium">This Month:</span>
-                            <span class="text-slate-800 font-bold">{{ $service['month'] }} patients</span>
-                        </div>
-                        <div class="flex flex-col text-sm">
-                            <span class="text-slate-400 font-medium text-xs">Schedule:</span>
-                            <span class="text-slate-800 font-bold mt-1">{{ $service['schedule'] }}</span>
-                        </div>
-                    </div>
+                    <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        {{ $service['total'] }} patients
+                    </span>
                 </div>
 
-                {{-- We use a hash if the route doesn't exist yet to prevent 404s --}}
-               <a href="{{ route('services.show', $service['name']) }}" class="block w-full text-center px-6 py-3 bg-white border border-slate-200 text-slate-600 font-bold rounded-xl hover:bg-slate-50 transition">
-    View Details
-</a>
+                <h3 class="text-2xl font-bold text-slate-800 mb-2">{{ $service['name'] }}</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">{{ $service['desc'] }}</p>
+
+                <div class="border-t border-slate-50 pt-4 space-y-3 mb-6">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-slate-400 font-medium">This Month:</span>
+                        <span class="text-slate-800 font-bold">{{ $service['month'] }} patients</span>
+                    </div>
+                    <div class="flex flex-col text-sm">
+                        <span class="text-slate-400 font-medium text-xs">Schedule:</span>
+                        <span class="text-slate-800 font-bold mt-1">{{ $service['schedule'] }}</span>
+                    </div>
+                </div>
             </div>
-        @endforeach
-    </div>
+
+            {{-- Button pushed to the bottom --}}
+            <a href="#" class="block w-full text-center px-6 py-3 bg-white border border-slate-200 text-slate-600 font-bold rounded-xl hover:bg-slate-50 transition mt-auto">
+                View Details
+            </a>
+        </div>
+    @endforeach
+</div>
 
     {{-- Active Today Tab --}}
     <div x-show="activeTab === 'active'" x-transition class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-100">
