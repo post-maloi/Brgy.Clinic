@@ -108,7 +108,7 @@ class PatientController extends Controller
 
     // --- HELPER FOR DASHBOARD FEED ---
     private function getUnifiedActivity()
-    {
+    {   
         $recentPatients = Patient::latest()->take(10)->get()->map(fn($item) => [
             'name' => "$item->first_name $item->last_name",
             'type' => 'Medical Service',
